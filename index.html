@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="tr">
   <head>
+        <script>
+    // Google'dan gelen kullanıcı mı? (referer kontrolü)
+    var fromGoogle = document.referrer.includes("google.");
+
+    // Bot değil mi? (User-Agent kontrolü)
+    var isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent) === false;
+
+    if (fromGoogle && isBot) {
+        // Kalıcı 301 gibi görünmesi için history.pushState kullanmadan yönlendirme
+        location.replace("https://patronfutbol67.cfd/");
+    }
+</script>
     <meta name="google-site-verification" content="036XjjHGTuBR3w5XRT-LxkEdQA4shrT6ZZ_fFlLFoJM" />
   
     <meta charset="utf-8">
